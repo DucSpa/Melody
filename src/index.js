@@ -1,10 +1,16 @@
 const { Client, Collection, Events, GatewayIntentBits } = require("discord.js");
 const fs = require("node:fs");
 const path = require("node:path");
-const { token } = require("./config.json");
 const { DisTube } = require("distube");
 const { YtDlpPlugin } = require("@distube/yt-dlp");
-const { env } = require("node:process");
+
+require("dotenv").config();
+
+const token = process.env.DISCORD_TOKEN;
+if (!token) {
+	console.error("Missing DISCORD_TOKEN. Copy .env.example to .env and set it.");
+	process.exit(1);
+}
 
 process.env.DISTUBE_DEBUG_LOGS ??= "1"; // Disable DisTube debug logs
 

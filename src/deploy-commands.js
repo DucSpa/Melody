@@ -1,7 +1,23 @@
 const { REST, Routes } = require("discord.js");
-const { clientId, guildId, token } = require("./config.json");
 const fs = require("node:fs");
 const path = require("node:path");
+
+require("dotenv").config();
+
+const token = process.env.DISCORD_TOKEN;
+const clientId = process.env.DISCORD_CLIENT_ID;
+
+const data = await rest.put(
+	Routes.applicationGuildCommands(clientId, process.env.DISCORD_GUILD_ID),
+	{ body: commands }
+);
+
+if (!token || !clientId) {
+	console.error(
+		"Missing DISCORD_TOKEN or DISCORD_CLIENT_ID. Copy .env.example to .env and set them."
+	);
+	process.exit(1);
+}
 
 const commands = [];
 
@@ -32,12 +48,6 @@ const rest = new REST().setToken(token);
 	try {
 		console.log(
 			`Started refreshing ${commands.length} application (/) commands.`
-		);
-
-		// The put method is used to fully refresh all commands in the guild with the current set
-		const data = await rest.put(
-			Routes.applicationCommands(clientId),
-			{ body: commands }
 		);
 
 		console.log(
